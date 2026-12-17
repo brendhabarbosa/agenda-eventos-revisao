@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block main%}
+    <p>{{ event.title }}</p>
+    <p>{{ event.date }}</p>
+    <p>{{ event.capacity }}</p>
+    <p>{{ event.is_online }}</p>
+    <p>{{ event.link }}</p>
+    {% if event.banner %}
+        <img src="{{ event.banner.url }}" alt="{{ event.title }}" width="400">
+    {% else %}
+        <p>Este evento não possui banner.</p>
+    {% endif %}
+    {% for item in event.ticket_set.all %}
+        <p>{{ item.name }}</p>
+        <p>{{ item.price }}</p>
+    {% empty %}
+        <p>Nenhum ingresso cadastrado.</p>
+    {% endfor %}
+    {% if user.is_authetnticated and event.author.name == user.username %}
+        <a href="{% url 'events:edit' event.pk %}">Editar</a>
+        <a href="{% url 'events:delete' event.pk %}">Excluir</a>
+    {% endif %}
+{% endblock %}

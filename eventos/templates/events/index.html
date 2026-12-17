@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block main %}
+  {% for event in events %}
+        <p>{{ event.title }}</p>
+        <p>{{ event.date }}</p>
+        <p>{{ event.capacity }}</p>
+        <p>{{ event.is_online }}</p>
+        <p>{{ event.link }}</p>
+        <p> {{ event.banner }}</p>
+    {% empty %}
+        <p>Nenhum evento cadastrado.</p>
+    {%endfor%}
+{% endblock %}

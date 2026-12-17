@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mini biblioteca</title>
+</head>
+<body>
+    <header>
+        {% if user.is_authenticated %}
+            <p>Bem vindo, {{ user.username }}!</p>
+            <form method="post" action="{% url 'users:logout' %}">
+                {% csrf_token %}
+                <button type="submit">Sair</button>
+            </form>
+        {% else %}
+            <a href="{% url 'users:login' %}">Entrar</a>
+            <a href="{% url 'users:signup' %}">Cadastre-se</a></p>
+        {% endif %}
+    </header>
+    <main>
+        {% block main %}
+        {% endblock %}
+    </main>
+</body>
+</html>
